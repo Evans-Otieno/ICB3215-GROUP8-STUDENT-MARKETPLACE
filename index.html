@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Group & Theme Utility Bar -->
   <div class="top-strip">
     <div class="container strip-inner">
       <span><strong>ICB 3215 — GROUP 8</strong> | Project: <strong>CampusMart Student Marketplace</strong></span>
@@ -25,7 +24,6 @@
     </div>
   </div>
 
-  <!-- Main Header & Navigation -->
   <header class="main-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
@@ -37,7 +35,7 @@
       </a>
 
       <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search 300+ items (e.g., Power bank, Kettle, Calculator)..." />
+        <input type="text" id="searchInput" placeholder="Search laptops, phones, chargers, books, hostel items..." />
         <button id="searchBtn" type="button">Search</button>
       </div>
 
@@ -45,17 +43,27 @@
         <a href="index.html" class="active">Marketplace</a>
         <a href="post-item.html">+ Sell Item</a>
         <a href="wishlist.html">Wishlist (<span id="wishlistCount">0</span>)</a>
-        <a href="orders.html">Orders &amp; Track (<span id="orderCount">0</span>)</a>
+        <a href="order.html">Orders (<span id="orderCount">0</span>)</a>
+        <a href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Banner -->
+  <section class="container showcase-section">
+    <div class="showcase-head">
+      <h3>🔥 Featured Laptops, Phones &amp; Campus Tech</h3>
+      <span class="muted">Real Product Photos • Exact KES Prices • Instant Student Checkout</span>
+    </div>
+    <div id="featuredShowcaseGrid" class="showcase-grid"></div>
+  </section>
+
   <section class="container hero-grid">
     <aside class="category-sidebar card">
       <h3>Categories</h3>
       <ul id="categoryList">
         <li><button class="cat-btn active" data-cat="All">All Products (300+)</button></li>
+        <li><button class="cat-btn" data-cat="Laptops & Computers">Laptops &amp; Computers</button></li>
+        <li><button class="cat-btn" data-cat="Mobile Phones">Mobile Phones</button></li>
         <li><button class="cat-btn" data-cat="Electronics & Accessories">Electronics &amp; Accessories</button></li>
         <li><button class="cat-btn" data-cat="Textbooks & Academic">Textbooks &amp; Academic</button></li>
         <li><button class="cat-btn" data-cat="Hostel Essentials">Hostel Essentials</button></li>
@@ -65,33 +73,32 @@
 
     <div class="hero-banner">
       <span class="pill-tag">OFFICIAL STUDENT EXCHANGE • GROUP 8</span>
-      <h2>Campus Deals Delivered to Your Hostel Doorstep</h2>
-      <p>Browse 300+ verified student electronics, accessories, study gear, and room essentials. Save to your wishlist or place an order with live tracking.</p>
+      <h2>Smart Campus Buying &amp; Selling in One Place</h2>
+      <p>Filter 300+ items by category, price, and campus location. Save favorites to your wishlist, place an order with your student details, and track delivery live.</p>
       <div class="hero-actions">
-        <a href="#catalogSection" class="btn btn-primary">Shop 300+ Items</a>
-        <a href="post-item.html" class="btn btn-outline">Post an Item</a>
+        <a href="#catalogSection" class="btn btn-primary">Browse Catalog</a>
+        <a href="post-item.html" class="btn btn-outline">+ Post an Item</a>
       </div>
     </div>
 
     <div class="hero-side card">
       <div class="info-box">
-        <h4>Fast Campus Pickup</h4>
-        <p>Main Gate, Library Lawn, Hostels A–F &amp; Student Center.</p>
+        <h4>Student Credential Checkout</h4>
+        <p>Submit your name, registration/ID number, phone, and hostel for an instant receipt.</p>
       </div>
       <div class="info-box">
         <h4>Live Order Tracking</h4>
-        <p>Every order receives an instant <code>MKT-XXXXXX</code> tracking code.</p>
+        <p>Track your <code>MKT-XXXXXX</code> order across 4 delivery stages.</p>
       </div>
-      <a href="orders.html" class="btn btn-primary full-width">Track My Order</a>
+      <a href="order.html" class="btn btn-primary full-width">Track My Order</a>
     </div>
   </section>
 
-  <!-- Filter Toolbar -->
   <section id="catalogSection" class="container filter-bar card">
     <div class="filter-group">
-      <label for="locationFilter">Campus Location:</label>
+      <label for="locationFilter">Location:</label>
       <select id="locationFilter">
-        <option value="All">All Locations</option>
+        <option value="All">All Campus Locations</option>
         <option value="Main Gate">Main Gate</option>
         <option value="Hostel A & B">Hostel A &amp; B</option>
         <option value="Hostel C & D">Hostel C &amp; D</option>
@@ -103,11 +110,11 @@
 
     <div class="filter-group">
       <label for="maxPriceInput">Max Price (KES):</label>
-      <input type="number" id="maxPriceInput" placeholder="e.g. 2500" min="50" />
+      <input type="number" id="maxPriceInput" placeholder="e.g. 35000" min="50" />
     </div>
 
     <div class="filter-group">
-      <label for="sortSelect">Sort By:</label>
+      <label for="sortSelect">Sort:</label>
       <select id="sortSelect">
         <option value="default">Featured</option>
         <option value="low-high">Price: Low to High</option>
@@ -119,7 +126,6 @@
     <div class="result-meta">Showing <strong id="shownCount">0</strong> items</div>
   </section>
 
-  <!-- Product Grid -->
   <main class="container">
     <div id="productGrid" class="product-grid"></div>
     <div class="load-more-wrap">
@@ -127,56 +133,85 @@
     </div>
   </main>
 
-  <!-- Quick Order Modal -->
   <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card card">
       <div class="modal-head">
-        <h3>Place Customer Order</h3>
+        <h3 id="modalHeading">Student Checkout &amp; Order</h3>
         <button id="closeModalBtn" class="close-btn" type="button">&times;</button>
       </div>
-      <p id="modalItemSummary" class="modal-summary"></p>
-      <form id="quickOrderForm" novalidate>
-        <div class="form-group">
-          <label for="orderBuyerName">Full Name *</label>
-          <input type="text" id="orderBuyerName" placeholder="e.g. Brian Omondi" />
-          <small class="error-msg" id="errOrderName"></small>
+
+      <div id="orderFormView">
+        <p id="modalItemSummary" class="modal-summary"></p>
+        <form id="quickOrderForm" novalidate>
+          <div class="form-group">
+            <label for="orderBuyerName">Student Full Name *</label>
+            <input type="text" id="orderBuyerName" placeholder="e.g. Brian Omondi" />
+            <small class="error-msg" id="errOrderName"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderRegNo">Student Reg / ID No. *</label>
+              <input type="text" id="orderRegNo" placeholder="e.g. I132/G/12191/24" />
+              <small class="error-msg" id="errOrderRegNo"></small>
+            </div>
+            <div class="form-group">
+              <label for="orderPhone">Phone Number *</label>
+              <input type="tel" id="orderPhone" placeholder="e.g. 0703268941" />
+              <small class="error-msg" id="errOrderPhone"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderLocation">Pickup / Hostel Location *</label>
+              <select id="orderLocation">
+                <option value="">-- Select Location --</option>
+                <option value="Main Gate">Main Gate</option>
+                <option value="Hostel A & B">Hostel A &amp; B</option>
+                <option value="Hostel C & D">Hostel C &amp; D</option>
+                <option value="Library Square">Library Square</option>
+                <option value="Science Complex">Science Complex</option>
+                <option value="Student Center">Student Center</option>
+              </select>
+              <small class="error-msg" id="errOrderLocation"></small>
+            </div>
+            <div class="form-group">
+              <label for="orderPayment">Payment Method *</label>
+              <select id="orderPayment">
+                <option value="M-Pesa on Delivery">M-Pesa on Delivery</option>
+                <option value="Cash on Pickup">Cash on Pickup</option>
+                <option value="Campus Wallet">Campus Wallet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="orderQty">Quantity *</label>
+            <input type="number" id="orderQty" value="1" min="1" max="10" />
+            <small class="error-msg" id="errOrderQty"></small>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Submit Student Order</button>
+        </form>
+      </div>
+
+      <div id="orderSuccessView" class="order-success-box hidden">
+        <div class="success-check">✔</div>
+        <h3>Order Successful!</h3>
+        <p class="muted">Your order is recorded and ready for tracking.</p>
+        <div id="orderReceiptDetails" class="receipt-card"></div>
+        <div class="hero-actions" style="margin-top:14px;">
+          <a href="order.html" class="btn btn-primary full-width">Track Order Live</a>
+          <button id="continueShoppingBtn" type="button" class="btn btn-secondary full-width">Continue Shopping</button>
         </div>
-        <div class="form-group">
-          <label for="orderPhone">Phone Number (Safaricom / Airtel) *</label>
-          <input type="tel" id="orderPhone" placeholder="e.g. 0712345678" />
-          <small class="error-msg" id="errOrderPhone"></small>
-        </div>
-        <div class="form-group">
-          <label for="orderLocation">Delivery / Pickup Location *</label>
-          <select id="orderLocation">
-            <option value="">-- Select Campus Location --</option>
-            <option value="Main Gate">Main Gate</option>
-            <option value="Hostel A & B">Hostel A &amp; B</option>
-            <option value="Hostel C & D">Hostel C &amp; D</option>
-            <option value="Library Square">Library Square</option>
-            <option value="Science Complex">Science Complex</option>
-            <option value="Student Center">Student Center</option>
-          </select>
-          <small class="error-msg" id="errOrderLocation"></small>
-        </div>
-        <div class="form-group">
-          <label for="orderQty">Quantity *</label>
-          <input type="number" id="orderQty" value="1" min="1" max="10" />
-          <small class="error-msg" id="errOrderQty"></small>
-        </div>
-        <button type="submit" class="btn btn-primary full-width">Confirm Order &amp; Get Tracking ID</button>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>CampusMart</strong> — ICB 3215 Web Application Technologies | <strong>Group 8: Student Marketplace (Buy &amp; Sell)</strong></p>
-      <p>Built with HTML5, CSS3, Vanilla JavaScript, JSON <code>fetch()</code> &amp; <code>localStorage</code>.</p>
+      <p><strong>CampusMart</strong> — ICB 3215 Web Application Technologies | <strong>Group 8: Student Marketplace</strong></p>
+      <p>Pure HTML5, CSS3, Vanilla JS, JSON <code>fetch()</code> &amp; <code>localStorage</code>.</p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
