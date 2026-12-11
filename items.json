@@ -1,32 +1,68 @@
 [
   {
     "id": 1,
-    "title": "Type-C Fast Charging Cable (1m)",
-    "category": "Electronics & Accessories",
-    "price": 350,
-    "condition": "Brand New",
-    "location": "Main Gate",
+    "title": "HP EliteBook 840 G5 (Core i5, 8GB, 256GB SSD)",
+    "category": "Laptops & Computers",
+    "price": 28500,
+    "condition": "Refurbished - Grade A",
+    "location": "Science Complex",
     "seller": "Brian Omondi",
-    "contact": "0712345678"
+    "contact": "0712345678",
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80"
   },
   {
-    "id": 9,
-    "title": "10,000mAh Slim Power Bank",
-    "category": "Electronics & Accessories",
-    "price": 1800,
-    "condition": "Like New",
-    "location": "Hostel A & B",
-    "seller": "Faith Akinyi",
-    "contact": "0723456789"
-  },
-  {
-    "id": 43,
-    "title": "TWS Wireless Earbuds",
-    "category": "Electronics & Accessories",
-    "price": 1400,
-    "condition": "Brand New",
+    "id": 2,
+    "title": "Lenovo ThinkPad T480 (Core i5, 16GB, 512GB SSD)",
+    "category": "Laptops & Computers",
+    "price": 31000,
+    "condition": "Refurbished - Grade A",
     "location": "Library Square",
+    "seller": "Faith Akinyi",
+    "contact": "0723456789",
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": 3,
+    "title": "Apple MacBook Air M1 (8GB RAM, 256GB SSD)",
+    "category": "Laptops & Computers",
+    "price": 74000,
+    "condition": "Like New",
+    "location": "Main Gate",
     "seller": "Kevin Otieno",
-    "contact": "0734567890"
+    "contact": "0734567890",
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": 21,
+    "title": "Samsung Galaxy A15 (128GB, 6GB RAM)",
+    "category": "Mobile Phones",
+    "price": 19500,
+    "condition": "Brand New",
+    "location": "Student Center",
+    "seller": "Mercy Chebet",
+    "contact": "0745678901",
+    "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": 22,
+    "title": "Xiaomi Redmi Note 13 (256GB, 8GB RAM)",
+    "category": "Mobile Phones",
+    "price": 22500,
+    "condition": "Brand New",
+    "location": "Hostel A & B",
+    "seller": "Dennis Mwangi",
+    "contact": "0756789012",
+    "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": 23,
+    "title": "Apple iPhone 11 (128GB, Factory Unlocked)",
+    "category": "Mobile Phones",
+    "price": 34000,
+    "condition": "Like New",
+    "location": "Main Gate",
+    "seller": "Sharon Atieno",
+    "contact": "0767890123",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
   }
 ]
