@@ -37,7 +37,8 @@
         <a href="index.html">Marketplace</a>
         <a href="post-item.html">+ Sell Item</a>
         <a href="wishlist.html" class="active">Wishlist (<span id="wishlistCount">0</span>)</a>
-        <a href="orders.html">Orders &amp; Track (<span id="orderCount">0</span>)</a>
+        <a href="order.html">Orders (<span id="orderCount">0</span>)</a>
+        <a href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
@@ -46,7 +47,7 @@
     <div class="section-head">
       <div>
         <h2>Saved Wishlist Items</h2>
-        <p class="muted">Items saved in <code>localStorage</code> remain available even after refreshing the page.</p>
+        <p class="muted">Persisted in <code>localStorage</code> across refreshes.</p>
       </div>
       <button id="clearWishlistBtn" class="btn btn-secondary" type="button">Clear Wishlist</button>
     </div>
@@ -60,6 +61,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
