@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amber" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | CampusMart Group 8</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container strip-inner">
+      <span><strong>ICB 3215 — GROUP 8</strong> | Project: <strong>CampusMart Admin Dashboard</strong></span>
+      <div class="theme-controls">
+        <label for="themeSelect">Theme:</label>
+        <select id="themeSelect">
+          <option value="amber">1. Campus Amber</option>
+          <option value="emerald">2. Cyber Emerald</option>
+          <option value="indigo">3. Royal Indigo</option>
+          <option value="crimson">4. Crimson Pulse</option>
+          <option value="cyan">5. Oceanic Cyan</option>
+        </select>
+        <button id="modeToggle" class="btn-chip" type="button">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">G8</span>
+        <div>
+          <h1>CampusMart</h1>
+          <small>Admin &amp; Operations</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Marketplace</a>
+        <a href="post-item.html">+ Sell Item</a>
+        <a href="wishlist.html">Wishlist (<span id="wishlistCount">0</span>)</a>
+        <a href="order.html">Orders (<span id="orderCount">0</span>)</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="section-head">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p class="muted">Track order volume, update delivery stages, and moderate student-posted items.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="seedDemoOrdersBtn" class="btn btn-primary" type="button">+ Load Sample Demo Orders</button>
+        <button id="clearAllOrdersBtn" class="btn btn-secondary" type="button">Clear All Orders</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <span class="muted">Total Catalog Items</span>
+        <h3 id="kpiTotalItems">0</h3>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Total Customer Orders</span>
+        <h3 id="kpiTotalOrders">0</h3>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Gross Order Volume (KES)</span>
+        <h3 id="kpiTotalRevenue">KES 0</h3>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Delivered Orders</span>
+        <h3 id="kpiDeliveredOrders">0</h3>
+      </div>
+    </div>
+
+    <div class="card admin-panel">
+      <h3>Customer Orders &amp; Student Credentials</h3>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Student &amp; Reg No.</th>
+              <th>Item &amp; Qty</th>
+              <th>Location &amp; Payment</th>
+              <th>Total (KES)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card admin-panel" style="margin-top:20px;">
+      <h3>Student-Submitted Listings</h3>
+      <div id="adminListingsWrap" class="mini-list"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CampusMart Admin</strong> — ICB 3215 | <strong>Group 8: Student Marketplace</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
