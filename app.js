@@ -31,26 +31,47 @@ const SELLERS = [
   { name: "Sharon Atieno", phone: "0767890123" }
 ];
 
-function makeProductImage(title, category) {
-  const t = title.toLowerCase();
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=75";
+
+function makeProductImage(title) {
+  const t = String(title || "").toLowerCase();
   const photoMap = [
-    { keys: ["macbook", "elitebook", "thinkpad", "latitude", "pavilion", "vivobook", "aspire", "xps", "ideapad", "chromebook", "probook", "zbook", "surface", "legion", "monitor", "printer"], url: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["iphone", "samsung", "redmi", "tecno", "infinix", "oppo", "nokia", "pixel", "itel", "realme", "oneplus", "phone"], url: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["earphone", "earbud", "headphone", "headset", "speaker", "mic", "watch", "soundbar"], url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["cable", "charger", "adapter", "power bank", "extension", "ups", "mouse", "keyboard", "ssd", "flash", "ram", "hub", "webcam"], url: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["calculator", "textbook", "notebook", "book", "arduino", "lab", "pen", "drawing", "dictionary"], url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["kettle", "stove", "cooker", "pan", "flask", "chair", "table", "duvet", "fan", "iron", "blender", "toaster"], url: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=75" },
-    { keys: ["backpack", "bag", "sneaker", "hoodie", "shirt", "football", "guitar", "dumbbell", "helmet"], url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=75" }
+    {
+      keys: ["macbook", "elitebook", "thinkpad", "latitude", "pavilion", "vivobook", "aspire", "xps", "ideapad", "chromebook", "probook", "zbook", "surface", "legion", "monitor", "printer", "laptop"],
+      url: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["iphone", "samsung", "redmi", "tecno", "infinix", "oppo", "nokia", "pixel", "itel", "realme", "oneplus", "phone"],
+      url: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["earphone", "earbud", "headphone", "headset", "speaker", "mic", "watch", "soundbar"],
+      url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["cable", "charger", "adapter", "power bank", "extension", "ups", "mouse", "keyboard", "ssd", "flash", "ram", "hub", "webcam"],
+      url: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["calculator", "textbook", "notebook", "book", "arduino", "lab", "pen", "drawing", "dictionary"],
+      url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["kettle", "stove", "cooker", "pan", "flask", "chair", "table", "duvet", "fan", "iron", "blender", "toaster"],
+      url: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=75"
+    },
+    {
+      keys: ["backpack", "bag", "sneaker", "hoodie", "shirt", "football", "guitar", "dumbbell", "helmet"],
+      url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=75"
+    }
   ];
 
   const found = photoMap.find((entry) => entry.keys.some((k) => t.includes(k)));
   if (found) return found.url;
 
-  const safeTitle = title.slice(0, 24).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260">
-    <rect width="400" height="260" fill="#1e293b"/>
-    <text x="200" y="135" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">${safeTitle}</text>
-  </svg>`;
+  const safeTitle = String(title || "Campus Item").slice(0, 22).replace(/[<>&"]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260"><rect width="400" height="260" fill="#1e293b"/><text x="200" y="135" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">${safeTitle}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
@@ -387,8 +408,11 @@ function getStorage(key, fallback) {
     return fallback;
   }
 }
+
 function setStorage(key, val) {
-  localStorage.setItem(key, JSON.stringify(val));
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {}
 }
 
 function initThemeAndMode() {
@@ -429,35 +453,45 @@ function updateHeaderBadges() {
   if (oEl) oEl.textContent = orders.length;
 }
 
-async function loadMarketplaceData() {
-  let jsonFeatured = [];
-  try {
-    const res = await fetch("items.json");
-    if (res.ok) jsonFeatured = await res.json();
-  } catch {
-    jsonFeatured = [];
-  }
-
+function buildCatalogList(jsonFeatured) {
   const conditions = ["Brand New", "Like New", "Used - Good"];
   const generated = CATALOG_300_TITLES.map(([title, category, price], idx) => {
     const sellerObj = SELLERS[idx % SELLERS.length];
     const location = LOCATIONS[idx % LOCATIONS.length];
-    const jsonMatch = jsonFeatured.find((j) => j.id === idx + 1);
+    const jsonMatch = Array.isArray(jsonFeatured)
+      ? jsonFeatured.find((j) => Number(j.id) === idx + 1)
+      : null;
+
     return {
       id: idx + 1,
-      title: jsonMatch ? jsonMatch.title : title,
-      category: jsonMatch ? jsonMatch.category : category,
-      price: jsonMatch ? jsonMatch.price : price,
-      condition: jsonMatch ? jsonMatch.condition : conditions[idx % conditions.length],
-      location: jsonMatch && jsonMatch.location ? jsonMatch.location : location,
-      seller: jsonMatch ? jsonMatch.seller : sellerObj.name,
-      phone: jsonMatch ? jsonMatch.contact : sellerObj.phone,
-      image: jsonMatch && jsonMatch.image ? jsonMatch.image : makeProductImage(title, category)
+      title: (jsonMatch && jsonMatch.title) || title,
+      category: (jsonMatch && jsonMatch.category) || category,
+      price: Number((jsonMatch && jsonMatch.price) || price),
+      condition: (jsonMatch && jsonMatch.condition) || conditions[idx % conditions.length],
+      location: (jsonMatch && jsonMatch.location) || location,
+      seller: (jsonMatch && jsonMatch.seller) || sellerObj.name,
+      phone: (jsonMatch && jsonMatch.contact) || sellerObj.phone,
+      image: (jsonMatch && jsonMatch.image) || makeProductImage(title)
     };
   });
 
   const userPosted = getStorage(STORAGE_KEYS.USER_ITEMS, []);
-  ALL_ITEMS = [...userPosted, ...generated];
+  return [...(Array.isArray(userPosted) ? userPosted : []), ...generated];
+}
+
+async function loadMarketplaceData() {
+  ALL_ITEMS = buildCatalogList([]);
+  try {
+    const res = await fetch("items.json", { cache: "no-store" });
+    if (res && res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        ALL_ITEMS = buildCatalogList(data);
+      }
+    }
+  } catch {
+    // Fallback list remains active
+  }
 }
 
 function renderTopShowcase() {
@@ -473,12 +507,12 @@ function renderTopShowcase() {
     const card = document.createElement("div");
     card.className = "showcase-card";
     card.innerHTML = `
-      <img src="${item.image}" alt="${item.title}" />
+      <img src="${item.image}" alt="${item.title}" onerror="this.src='${FALLBACK_IMAGE}'" />
       <div class="showcase-info">
         <span class="product-cat">${item.category}</span>
         <h4 title="${item.title}">${item.title}</h4>
         <div class="showcase-price">KES ${item.price.toLocaleString()}</div>
-        <button class="btn btn-primary" style="padding:6px 10px; font-size:0.78rem; margin-top:4px;">Order Now</button>
+        <button class="btn btn-primary" style="padding:6px 10px; font-size:0.78rem; margin-top:4px;" type="button">Order Now</button>
       </div>
     `;
     card.querySelector("button").addEventListener("click", () => openOrderModal(item));
@@ -488,11 +522,7 @@ function renderTopShowcase() {
 
 function toggleWishlist(itemId) {
   let wish = getStorage(STORAGE_KEYS.WISHLIST, []);
-  if (wish.includes(itemId)) {
-    wish = wish.filter((id) => id !== itemId);
-  } else {
-    wish.push(itemId);
-  }
+  wish = wish.includes(itemId) ? wish.filter((id) => id !== itemId) : [...wish, itemId];
   setStorage(STORAGE_KEYS.WISHLIST, wish);
   updateHeaderBadges();
 }
@@ -505,9 +535,9 @@ function createProductCard(item, isWishlistPage = false) {
   card.className = "product-card";
   card.innerHTML = `
     <div class="product-img-wrap">
-      <img src="${item.image}" alt="${item.title}" loading="lazy" />
+      <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'" />
       <span class="badge-cond">${item.condition}</span>
-      <button class="wish-icon-btn ${isSaved ? "saved" : ""}" title="Save to Wishlist" data-wish="${item.id}">
+      <button class="wish-icon-btn ${isSaved ? "saved" : ""}" title="Save to Wishlist" data-wish="${item.id}" type="button">
         ${isSaved ? "♥" : "♡"}
       </button>
     </div>
@@ -518,8 +548,8 @@ function createProductCard(item, isWishlistPage = false) {
       <div class="product-meta">📍 ${item.location}</div>
       <div class="product-meta">👤 ${item.seller} (${item.phone})</div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-order="${item.id}">Order Now</button>
-        <button class="btn btn-secondary" data-wish-btn="${item.id}">
+        <button class="btn btn-primary" data-order="${item.id}" type="button">Order Now</button>
+        <button class="btn btn-secondary" data-wish-btn="${item.id}" type="button">
           ${isWishlistPage ? "Remove" : isSaved ? "Saved" : "+ Wishlist"}
         </button>
       </div>
@@ -616,14 +646,17 @@ function setupOrderModal() {
 
     let valid = true;
     ["errOrderName", "errOrderRegNo", "errOrderPhone", "errOrderLocation", "errOrderQty"].forEach(
-      (id) => (document.getElementById(id).textContent = "")
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "";
+      }
     );
 
     if (name.length < 3) {
       document.getElementById("errOrderName").textContent = "Enter your full student name.";
       valid = false;
     }
-    if (regNo.length < 5) {
+    if (regNo.length < 4) {
       document.getElementById("errOrderRegNo").textContent = "Enter valid Student Reg / ID Number.";
       valid = false;
     }
@@ -643,7 +676,8 @@ function setupOrderModal() {
 
     const trackingId = "MKT-" + Math.floor(100000 + Math.random() * 900000);
     const total = selectedOrderItem.price * qty;
-    const newOrder = {
+    const orders = getStorage(STORAGE_KEYS.ORDERS, []);
+    orders.unshift({
       trackingId,
       itemTitle: selectedOrderItem.title,
       unitPrice: selectedOrderItem.price,
@@ -657,10 +691,7 @@ function setupOrderModal() {
       seller: selectedOrderItem.seller,
       stageIndex: 0,
       createdAt: new Date().toLocaleString()
-    };
-
-    const orders = getStorage(STORAGE_KEYS.ORDERS, []);
-    orders.unshift(newOrder);
+    });
     setStorage(STORAGE_KEYS.ORDERS, orders);
     updateHeaderBadges();
     form.reset();
@@ -682,7 +713,6 @@ function setupOrderModal() {
 function initPostItemPage() {
   const form = document.getElementById("postItemForm");
   if (!form) return;
-
   renderMyPostedList();
 
   form.addEventListener("submit", (e) => {
@@ -697,7 +727,10 @@ function initPostItemPage() {
     const imageUrl = document.getElementById("itemImage").value.trim();
 
     ["errTitle", "errCategory", "errPrice", "errLocation", "errSeller", "errPhone", "errImage"].forEach(
-      (id) => (document.getElementById(id).textContent = "")
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "";
+      }
     );
 
     let ok = true;
@@ -732,7 +765,7 @@ function initPostItemPage() {
     if (!ok) return;
 
     const userItems = getStorage(STORAGE_KEYS.USER_ITEMS, []);
-    const newItem = {
+    userItems.unshift({
       id: Date.now(),
       title,
       category,
@@ -741,14 +774,15 @@ function initPostItemPage() {
       location,
       seller,
       phone,
-      image: imageUrl || makeProductImage(title, category)
-    };
-    userItems.unshift(newItem);
+      image: imageUrl || makeProductImage(title)
+    });
     setStorage(STORAGE_KEYS.USER_ITEMS, userItems);
 
     const banner = document.getElementById("postSuccessBanner");
-    banner.textContent = `"${title}" is now live in the marketplace!`;
-    banner.classList.remove("hidden");
+    if (banner) {
+      banner.textContent = `"${title}" is now live in the marketplace!`;
+      banner.classList.remove("hidden");
+    }
     form.reset();
     renderMyPostedList();
   });
@@ -766,16 +800,12 @@ function renderMyPostedList() {
   userItems.forEach((item) => {
     const row = document.createElement("div");
     row.className = "mini-item";
-    row.innerHTML = `
-      <div>
-        <strong>${item.title}</strong><br/>
-        <span class="muted">KES ${item.price.toLocaleString()} • ${item.location}</span>
-      </div>
-      <button class="btn btn-secondary" type="button">Delete</button>
-    `;
+    row.innerHTML = `<div><strong>${item.title}</strong><br/><span class="muted">KES ${Number(item.price).toLocaleString()} • ${item.location}</span></div><button class="btn btn-secondary" type="button">Delete</button>`;
     row.querySelector("button").addEventListener("click", () => {
-      const updated = getStorage(STORAGE_KEYS.USER_ITEMS, []).filter((x) => x.id !== item.id);
-      setStorage(STORAGE_KEYS.USER_ITEMS, updated);
+      setStorage(
+        STORAGE_KEYS.USER_ITEMS,
+        getStorage(STORAGE_KEYS.USER_ITEMS, []).filter((x) => x.id !== item.id)
+      );
       renderMyPostedList();
     });
     container.appendChild(row);
@@ -787,37 +817,28 @@ function renderWishlistPage() {
   if (!grid) return;
   const wishIds = getStorage(STORAGE_KEYS.WISHLIST, []);
   const savedItems = ALL_ITEMS.filter((item) => wishIds.includes(item.id));
-
-  grid.innerHTML = "";
-  if (!savedItems.length) {
-    grid.innerHTML = `<p class="muted">Your wishlist is empty. Browse the marketplace to save items you like!</p>`;
-    return;
-  }
+  grid.innerHTML = savedItems.length ? "" : `<p class="muted">Your wishlist is empty.</p>`;
   savedItems.forEach((item) => grid.appendChild(createProductCard(item, true)));
 }
 
 function renderOrdersPage(filterTrackingId = "") {
   const container = document.getElementById("ordersContainer");
   if (!container) return;
-
   let orders = getStorage(STORAGE_KEYS.ORDERS, []);
   if (filterTrackingId) {
     orders = orders.filter((o) => o.trackingId.toLowerCase() === filterTrackingId.toLowerCase());
   }
-
-  container.innerHTML = "";
   if (!orders.length) {
-    container.innerHTML = `<div class="card order-card"><p class="muted">No matching orders found. Place an order from the Marketplace to receive a tracking ID.</p></div>`;
+    container.innerHTML = `<div class="card order-card"><p class="muted">No matching orders found.</p></div>`;
     return;
   }
-
+  container.innerHTML = "";
   orders.forEach((order) => {
     const card = document.createElement("div");
     card.className = "card order-card";
     const stepsHtml = ORDER_STAGES.map(
       (label, idx) => `<div class="step ${idx <= order.stageIndex ? "done" : ""}">${idx + 1}. ${label}</div>`
     ).join("");
-
     card.innerHTML = `
       <div class="order-top">
         <div>
@@ -833,13 +854,10 @@ function renderOrdersPage(filterTrackingId = "") {
       </div>
       <div class="track-steps">${stepsHtml}</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" data-advance="${order.trackingId}" ${order.stageIndex >= 3 ? "disabled" : ""}>
-          ${order.stageIndex >= 3 ? "Completed" : "Advance Delivery Stage"}
-        </button>
-        <button class="btn btn-secondary" data-cancel="${order.trackingId}">Cancel Order</button>
+        <button class="btn btn-primary" data-advance="${order.trackingId}" type="button" ${order.stageIndex >= 3 ? "disabled" : ""}>${order.stageIndex >= 3 ? "Completed" : "Advance Delivery Stage"}</button>
+        <button class="btn btn-secondary" data-cancel="${order.trackingId}" type="button">Cancel Order</button>
       </div>
     `;
-
     card.querySelector("[data-advance]").addEventListener("click", () => {
       const all = getStorage(STORAGE_KEYS.ORDERS, []);
       const target = all.find((o) => o.trackingId === order.trackingId);
@@ -847,14 +865,14 @@ function renderOrdersPage(filterTrackingId = "") {
       setStorage(STORAGE_KEYS.ORDERS, all);
       renderOrdersPage(filterTrackingId);
     });
-
     card.querySelector("[data-cancel]").addEventListener("click", () => {
-      const remaining = getStorage(STORAGE_KEYS.ORDERS, []).filter((o) => o.trackingId !== order.trackingId);
-      setStorage(STORAGE_KEYS.ORDERS, remaining);
+      setStorage(
+        STORAGE_KEYS.ORDERS,
+        getStorage(STORAGE_KEYS.ORDERS, []).filter((o) => o.trackingId !== order.trackingId)
+      );
       updateHeaderBadges();
       renderOrdersPage(filterTrackingId);
     });
-
     container.appendChild(card);
   });
 }
@@ -862,7 +880,6 @@ function renderOrdersPage(filterTrackingId = "") {
 function renderAdminDashboard() {
   const tbody = document.getElementById("adminOrdersBody");
   if (!tbody) return;
-
   const orders = getStorage(STORAGE_KEYS.ORDERS, []);
   const userItems = getStorage(STORAGE_KEYS.USER_ITEMS, []);
   const revenue = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
@@ -873,66 +890,61 @@ function renderAdminDashboard() {
   document.getElementById("kpiTotalRevenue").textContent = `KES ${revenue.toLocaleString()}`;
   document.getElementById("kpiDeliveredOrders").textContent = delivered;
 
-  tbody.innerHTML = "";
-  if (!orders.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="muted">No orders recorded yet. Click "+ Load Sample Demo Orders" or place an order from the Marketplace.</td></tr>`;
-  } else {
-    orders.forEach((o) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${o.trackingId}</strong><br/><small class="muted">${o.createdAt}</small></td>
-        <td>${o.buyerName}<br/><small class="muted">${o.regNo || "N/A"} • ${o.phone}</small></td>
-        <td>${o.itemTitle} <strong>(x${o.qty})</strong></td>
-        <td>${o.location}<br/><small class="muted">${o.payment || "M-Pesa"}</small></td>
-        <td><strong>KES ${Number(o.total).toLocaleString()}</strong></td>
-        <td><span class="status-pill">${ORDER_STAGES[o.stageIndex]}</span></td>
-        <td>
-          <button class="btn btn-primary" style="padding:5px 8px; font-size:0.75rem;" data-admin-next="${o.trackingId}" ${o.stageIndex >= 3 ? "disabled" : ""}>Next Stage</button>
-          <button class="btn btn-secondary" style="padding:5px 8px; font-size:0.75rem;" data-admin-del="${o.trackingId}">Delete</button>
-        </td>
-      `;
-      tr.querySelector("[data-admin-next]").addEventListener("click", () => {
-        const all = getStorage(STORAGE_KEYS.ORDERS, []);
-        const target = all.find((x) => x.trackingId === o.trackingId);
-        if (target && target.stageIndex < 3) target.stageIndex += 1;
-        setStorage(STORAGE_KEYS.ORDERS, all);
-        renderAdminDashboard();
-      });
-      tr.querySelector("[data-admin-del]").addEventListener("click", () => {
-        const rem = getStorage(STORAGE_KEYS.ORDERS, []).filter((x) => x.trackingId !== o.trackingId);
-        setStorage(STORAGE_KEYS.ORDERS, rem);
-        updateHeaderBadges();
-        renderAdminDashboard();
-      });
-      tbody.appendChild(tr);
+  tbody.innerHTML = orders.length
+    ? ""
+    : `<tr><td colspan="7" class="muted">No orders recorded yet.</td></tr>`;
+
+  orders.forEach((o) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${o.trackingId}</strong><br/><small class="muted">${o.createdAt}</small></td>
+      <td>${o.buyerName}<br/><small class="muted">${o.regNo || "N/A"} • ${o.phone}</small></td>
+      <td>${o.itemTitle} <strong>(x${o.qty})</strong></td>
+      <td>${o.location}<br/><small class="muted">${o.payment || "M-Pesa"}</small></td>
+      <td><strong>KES ${Number(o.total).toLocaleString()}</strong></td>
+      <td><span class="status-pill">${ORDER_STAGES[o.stageIndex]}</span></td>
+      <td>
+        <button class="btn btn-primary" style="padding:5px 8px; font-size:0.75rem;" data-admin-next="${o.trackingId}" type="button" ${o.stageIndex >= 3 ? "disabled" : ""}>Next Stage</button>
+        <button class="btn btn-secondary" style="padding:5px 8px; font-size:0.75rem;" data-admin-del="${o.trackingId}" type="button">Delete</button>
+      </td>
+    `;
+    tr.querySelector("[data-admin-next]").addEventListener("click", () => {
+      const all = getStorage(STORAGE_KEYS.ORDERS, []);
+      const target = all.find((x) => x.trackingId === o.trackingId);
+      if (target && target.stageIndex < 3) target.stageIndex += 1;
+      setStorage(STORAGE_KEYS.ORDERS, all);
+      renderAdminDashboard();
     });
-  }
+    tr.querySelector("[data-admin-del]").addEventListener("click", () => {
+      setStorage(
+        STORAGE_KEYS.ORDERS,
+        getStorage(STORAGE_KEYS.ORDERS, []).filter((x) => x.trackingId !== o.trackingId)
+      );
+      updateHeaderBadges();
+      renderAdminDashboard();
+    });
+    tbody.appendChild(tr);
+  });
 
   const listingsWrap = document.getElementById("adminListingsWrap");
   if (listingsWrap) {
-    if (!userItems.length) {
-      listingsWrap.innerHTML = `<p class="muted">No student-submitted listings awaiting moderation.</p>`;
-    } else {
-      listingsWrap.innerHTML = "";
-      userItems.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "mini-item";
-        row.innerHTML = `
-          <div>
-            <strong>${item.title}</strong> (${item.category}) — <strong>KES ${item.price.toLocaleString()}</strong><br/>
-            <span class="muted">Seller: ${item.seller} (${item.phone}) • Location: ${item.location}</span>
-          </div>
-          <button class="btn btn-secondary" type="button">Remove Listing</button>
-        `;
-        row.querySelector("button").addEventListener("click", () => {
-          const updated = getStorage(STORAGE_KEYS.USER_ITEMS, []).filter((x) => x.id !== item.id);
-          setStorage(STORAGE_KEYS.USER_ITEMS, updated);
-          ALL_ITEMS = ALL_ITEMS.filter((x) => x.id !== item.id);
-          renderAdminDashboard();
-        });
-        listingsWrap.appendChild(row);
+    listingsWrap.innerHTML = userItems.length
+      ? ""
+      : `<p class="muted">No student-submitted listings awaiting moderation.</p>`;
+    userItems.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "mini-item";
+      row.innerHTML = `<div><strong>${item.title}</strong> (${item.category}) — <strong>KES ${Number(item.price).toLocaleString()}</strong></div><button class="btn btn-secondary" type="button">Remove Listing</button>`;
+      row.querySelector("button").addEventListener("click", () => {
+        setStorage(
+          STORAGE_KEYS.USER_ITEMS,
+          getStorage(STORAGE_KEYS.USER_ITEMS, []).filter((x) => x.id !== item.id)
+        );
+        ALL_ITEMS = ALL_ITEMS.filter((x) => x.id !== item.id);
+        renderAdminDashboard();
       });
-    }
+      listingsWrap.appendChild(row);
+    });
   }
 }
 
@@ -946,9 +958,9 @@ function setupAdminButtons() {
         unitPrice: 28500,
         qty: 1,
         total: 28500,
-        buyerName: "Brian Omondi",
-        regNo: "I132/G/12001/24",
-        phone: "0712345678",
+        buyerName: "Evance Otieno",
+        regNo: "I132/G/12191/24",
+        phone: "0703268941",
         location: "Hostel A & B",
         payment: "M-Pesa on Delivery",
         seller: "Brian Omondi",
@@ -1038,8 +1050,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (document.getElementById("ordersContainer")) {
     renderOrdersPage();
     document.getElementById("trackSearchBtn")?.addEventListener("click", () => {
-      const code = document.getElementById("trackingSearchInput").value.trim();
-      renderOrdersPage(code);
+      renderOrdersPage(document.getElementById("trackingSearchInput").value.trim());
     });
     document.getElementById("showAllOrdersBtn")?.addEventListener("click", () => {
       document.getElementById("trackingSearchInput").value = "";
