@@ -31,36 +31,75 @@ const SELLERS = [
   { name: "Sharon Atieno", phone: "0767890123" }
 ];
 
-// Built-in SVG Product Illustration Generator (ensures all 300 items have crisp images offline)
 function makeProductImage(title, category) {
-  const palette = {
-    "Electronics & Accessories": ["#1e3a8a", "#3b82f6", "TECH"],
-    "Textbooks & Academic": ["#065f46", "#10b981", "STUDY"],
-    "Hostel Essentials": ["#92400e", "#f59e0b", "HOSTEL"],
-    "Fashion & Sports": ["#831843", "#ec4899", "GEAR"]
-  };
-  const [c1, c2, badge] = palette[category] || ["#334155", "#64748b", "ITEM"];
-  const safeTitle = title.slice(0, 26).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${c1}"/>
-        <stop offset="100%" stop-color="${c2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="400" height="260" fill="url(#g)"/>
-    <circle cx="340" cy="45" r="55" fill="rgba(255,255,255,0.12)"/>
-    <rect x="24" y="24" width="84" height="26" rx="13" fill="rgba(255,255,255,0.22)"/>
-    <text x="66" y="41" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">${badge}</text>
-    <text x="200" y="138" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">${safeTitle}</text>
-    <text x="200" y="166" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.85)" text-anchor="middle">CampusMart Verified Listing</text>
+  const t = title.toLowerCase();
+  const photoMap = [
+    { keys: ["macbook", "elitebook", "thinkpad", "latitude", "pavilion", "vivobook", "aspire", "xps", "ideapad", "chromebook", "probook", "zbook", "surface", "legion", "monitor", "printer"], url: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["iphone", "samsung", "redmi", "tecno", "infinix", "oppo", "nokia", "pixel", "itel", "realme", "oneplus", "phone"], url: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["earphone", "earbud", "headphone", "headset", "speaker", "mic", "watch", "soundbar"], url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["cable", "charger", "adapter", "power bank", "extension", "ups", "mouse", "keyboard", "ssd", "flash", "ram", "hub", "webcam"], url: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["calculator", "textbook", "notebook", "book", "arduino", "lab", "pen", "drawing", "dictionary"], url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["kettle", "stove", "cooker", "pan", "flask", "chair", "table", "duvet", "fan", "iron", "blender", "toaster"], url: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=75" },
+    { keys: ["backpack", "bag", "sneaker", "hoodie", "shirt", "football", "guitar", "dumbbell", "helmet"], url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=75" }
+  ];
+
+  const found = photoMap.find((entry) => entry.keys.some((k) => t.includes(k)));
+  if (found) return found.url;
+
+  const safeTitle = title.slice(0, 24).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260">
+    <rect width="400" height="260" fill="#1e293b"/>
+    <text x="200" y="135" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">${safeTitle}</text>
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-// 300-Item Student Marketplace Master Catalog
 const CATALOG_300_TITLES = [
-  // 1-150: Electronics & Accessories
+  // Laptops & Computers (1-20)
+  ["HP EliteBook 840 G5 (Core i5, 8GB, 256GB SSD)", "Laptops & Computers", 28500],
+  ["Lenovo ThinkPad T480 (Core i5, 16GB, 512GB SSD)", "Laptops & Computers", 31000],
+  ["Apple MacBook Air M1 (8GB RAM, 256GB SSD)", "Laptops & Computers", 74000],
+  ["Dell Latitude 5490 (Core i7, 16GB, 512GB SSD)", "Laptops & Computers", 34500],
+  ["HP ProBook 450 G6 (Core i5, 8GB, 256GB SSD)", "Laptops & Computers", 29500],
+  ["Lenovo IdeaPad 3 (Core i3, 8GB, 256GB SSD)", "Laptops & Computers", 36000],
+  ["Asus VivoBook 15 (Core i5, 8GB, 512GB SSD)", "Laptops & Computers", 46500],
+  ["Acer Aspire 5 (Ryzen 5, 8GB, 512GB SSD)", "Laptops & Computers", 43000],
+  ["Dell XPS 13 9370 (Core i7, 16GB, 512GB SSD)", "Laptops & Computers", 52000],
+  ["HP Pavilion x360 Touch (Core i5, 8GB, 256GB)", "Laptops & Computers", 39500],
+  ["Dell Chromebook 14 (4GB RAM, 64GB eMMC)", "Laptops & Computers", 15500],
+  ["Lenovo ThinkPad X1 Carbon Gen 6 (Core i7)", "Laptops & Computers", 44000],
+  ["HP EliteBook 830 G6 (Core i5, 8GB, 256GB SSD)", "Laptops & Computers", 30500],
+  ["Apple MacBook Pro 13 (2019, Core i5, 256GB)", "Laptops & Computers", 58000],
+  ["Dell Latitude 7490 (Core i5, 8GB, 256GB SSD)", "Laptops & Computers", 29000],
+  ["HP ZBook 15 G5 Workstation (Core i7, 16GB)", "Laptops & Computers", 49500],
+  ["Microsoft Surface Laptop 3 (Core i5, 8GB)", "Laptops & Computers", 41000],
+  ["Lenovo Legion 5 Gaming Laptop (Ryzen 5, GTX 1650)", "Laptops & Computers", 68000],
+  ["24-Inch Dell Full HD IPS External Monitor", "Laptops & Computers", 13500],
+  ["HP LaserJet Pro Compact Student Printer", "Laptops & Computers", 14800],
+
+  // Mobile Phones (21-40)
+  ["Samsung Galaxy A15 (128GB, 6GB RAM)", "Mobile Phones", 19500],
+  ["Xiaomi Redmi Note 13 (256GB, 8GB RAM)", "Mobile Phones", 22500],
+  ["Apple iPhone 11 (128GB, Factory Unlocked)", "Mobile Phones", 34000],
+  ["Apple iPhone 13 (128GB, Midnight)", "Mobile Phones", 58500],
+  ["Tecno Camon 30 (256GB, 8GB RAM)", "Mobile Phones", 26500],
+  ["Infinix Hot 40 Pro (256GB, 8GB RAM)", "Mobile Phones", 18500],
+  ["Samsung Galaxy A25 5G (128GB, 6GB RAM)", "Mobile Phones", 27500],
+  ["Samsung Galaxy S21 5G (128GB, 8GB RAM)", "Mobile Phones", 36500],
+  ["Google Pixel 6a (128GB, 6GB RAM)", "Mobile Phones", 31500],
+  ["Oppo A58 (128GB, 6GB RAM)", "Mobile Phones", 21000],
+  ["Redmi 13C (128GB, 6GB RAM)", "Mobile Phones", 14800],
+  ["Tecno Spark 20 (128GB, 8GB RAM)", "Mobile Phones", 15500],
+  ["Infinix Smart 8 (64GB, 4GB RAM)", "Mobile Phones", 11200],
+  ["Nokia C32 (64GB, 4GB RAM)", "Mobile Phones", 11800],
+  ["Itel P55 5G (128GB, 6GB RAM)", "Mobile Phones", 13500],
+  ["Realme C55 (128GB, 6GB RAM)", "Mobile Phones", 17900],
+  ["Apple iPhone XR (64GB, Coral)", "Mobile Phones", 24500],
+  ["Samsung Galaxy A05s (128GB, 4GB RAM)", "Mobile Phones", 15200],
+  ["OnePlus Nord CE 3 Lite (128GB, 8GB RAM)", "Mobile Phones", 26000],
+  ["Nokia 105 Dual SIM Campus Backup Phone", "Mobile Phones", 2200],
+
+  // Electronics & Accessories (41-170)
   ["Type-C Fast Charging Cable (1m)", "Electronics & Accessories", 350],
   ["Braided Type-C to Type-C Cable (2m)", "Electronics & Accessories", 550],
   ["Micro-USB Data Cable", "Electronics & Accessories", 250],
@@ -69,7 +108,7 @@ const CATALOG_300_TITLES = [
   ["20W USB-C Fast Wall Adapter", "Electronics & Accessories", 1200],
   ["33W Dual-Port Fast Charger", "Electronics & Accessories", 1600],
   ["65W GaN Laptop & Phone Charger", "Electronics & Accessories", 3200],
-  ["10,000mAh Slim Power Bank", "Electronics & Accessories", 1800],
+  ["10,000mAh Oraimo Slim Power Bank", "Electronics & Accessories", 1800],
   ["20,000mAh Fast Charge Power Bank", "Electronics & Accessories", 2800],
   ["30,000mAh Solar Power Bank", "Electronics & Accessories", 3600],
   ["Magnetic Wireless Power Bank", "Electronics & Accessories", 2900],
@@ -153,7 +192,7 @@ const CATALOG_300_TITLES = [
   ["15.6-Inch Padded Laptop Sleeve", "Electronics & Accessories", 1100],
   ["Waterproof Anti-Theft Laptop Backpack", "Electronics & Accessories", 2400],
   ["4-Port USB 3.0 Hub", "Electronics & Accessories", 750],
-  ["7-in-1 USB-C Hub (HDMI, USB, PD)", "Electronics & Accessories", 2300],
+  ["7-in-1 USB-C Hub (HDMI, USB, SD, PD)", "Electronics & Accessories", 2300],
   ["USB-C to HDMI 4K Adapter", "Electronics & Accessories", 1150],
   ["HDMI to VGA Converter Cable", "Electronics & Accessories", 650],
   ["High-Speed HDMI Cable (2m)", "Electronics & Accessories", 550],
@@ -191,28 +230,8 @@ const CATALOG_300_TITLES = [
   ["1TB USB 3.0 External Hard Drive", "Electronics & Accessories", 5500],
   ["256GB Portable External SSD", "Electronics & Accessories", 4500],
   ["512GB Internal SATA SSD", "Electronics & Accessories", 4800],
-  ["8GB DDR4 Laptop RAM Stick", "Electronics & Accessories", 2600],
-  ["16GB DDR4 Laptop RAM Stick", "Electronics & Accessories", 4700],
-  ["Cat6 Ethernet Patch Cable (3m)", "Electronics & Accessories", 350],
-  ["Cat6 Flat Ethernet Cable (10m)", "Electronics & Accessories", 750],
-  ["USB to RJ45 Gigabit Ethernet Adapter", "Electronics & Accessories", 950],
-  ["Dual-Band USB Wi-Fi Adapter", "Electronics & Accessories", 1150],
-  ["4G LTE Portable Pocket Wi-Fi Router", "Electronics & Accessories", 3900],
-  ["Wi-Fi Range Extender Repeater", "Electronics & Accessories", 2200],
-  ["RJ45 Network Crimping Tool & Tester", "Electronics & Accessories", 1650],
-  ["Pack of 50 RJ45 Connectors", "Electronics & Accessories", 450],
-  ["4-Way Surge Protector Extension Socket", "Electronics & Accessories", 950],
-  ["6-Way Extension Cable with USB Ports", "Electronics & Accessories", 1450],
-  ["Universal Travel Power Adapter", "Electronics & Accessories", 750],
-  ["Smart Wi-Fi Plug (App Controlled)", "Electronics & Accessories", 1350],
-  ["Digital Multimeter Tester", "Electronics & Accessories", 1250],
-  ["Rechargeable AA Batteries (4-Pack) + Charger", "Electronics & Accessories", 1400],
-  ["Rechargeable AAA Batteries (4-Pack)", "Electronics & Accessories", 850],
-  ["Mini USB Desk Fan (Rechargeable)", "Electronics & Accessories", 950],
-  ["Rechargeable LED Study Desk Lamp", "Electronics & Accessories", 1250],
-  ["5V Mini UPS for Wi-Fi Router", "Electronics & Accessories", 3400],
 
-  // 151-200: Textbooks & Academic
+  // Textbooks & Academic (171-215)
   ["Scientific Calculator (Casio fx-991EX)", "Textbooks & Academic", 2200],
   ["Graphing Calculator (TI-84 Plus)", "Textbooks & Academic", 6500],
   ["Introduction to Algorithms Textbook", "Textbooks & Academic", 2800],
@@ -253,18 +272,13 @@ const CATALOG_300_TITLES = [
   ["Digital Vernier Caliper", "Textbooks & Academic", 1450],
   ["Magnifying Desk Glass with LED", "Textbooks & Academic", 1300],
   ["USB Logic Analyzer (8-Channel)", "Textbooks & Academic", 1500],
-  ["First Year Calculus Revision Past Papers", "Textbooks & Academic", 400],
   ["Principles of Economics Textbook", "Textbooks & Academic", 1750],
   ["Financial Accounting Textbook", "Textbooks & Academic", 1850],
   ["Research Methodology Handbook", "Textbooks & Academic", 1200],
   ["Oxford Advanced Learner's Dictionary", "Textbooks & Academic", 1650],
-  ["Legal Pocket Constitution & Notes", "Textbooks & Academic", 650],
-  ["Anatomy Flashcards Set", "Textbooks & Academic", 1350],
-  ["Stethoscope (Student Dual-Head)", "Textbooks & Academic", 2400],
-  ["Clipboard with Storage Compartment", "Textbooks & Academic", 550],
   ["Canvas Tote Book Bag", "Textbooks & Academic", 650],
 
-  // 201-250: Hostel Essentials
+  // Hostel Essentials (216-260)
   ["Electric Kettle (1.8L Stainless Steel)", "Hostel Essentials", 1500],
   ["Single-Plate Electric Hot Plate", "Hostel Essentials", 1650],
   ["Double-Burner Electric Coil Stove", "Hostel Essentials", 2600],
@@ -304,19 +318,14 @@ const CATALOG_300_TITLES = [
   ["Rechargeable Emergency Lantern", "Hostel Essentials", 950],
   ["Standing Pedestal Fan (16-Inch)", "Hostel Essentials", 3200],
   ["Mini Tabletop Oscillating Fan", "Hostel Essentials", 1450],
-  ["Bathroom Caddy Basket", "Hostel Essentials", 400],
   ["Quick-Dry Microfiber Bath Towel", "Hostel Essentials", 650],
-  ["Shower Curtain & Rings", "Hostel Essentials", 750],
   ["Broom & Dustpan Set", "Hostel Essentials", 450],
   ["Spin Mop & Bucket Set", "Hostel Essentials", 1750],
   ["Padlock Heavy-Duty (50mm)", "Hostel Essentials", 550],
-  ["First Aid Kit Box (Hostel Edition)", "Hostel Essentials", 1150],
-  ["Digital Alarm Clock with Temp", "Hostel Essentials", 750],
   ["Mini Portable Blender (USB)", "Hostel Essentials", 1450],
   ["Sandwich Toaster Maker", "Hostel Essentials", 2100],
-  ["Water Filter Pitcher", "Hostel Essentials", 1650],
 
-  // 251-300: Fashion & Sports
+  // Fashion & Sports (261-305)
   ["Canvas Everyday Backpack", "Fashion & Sports", 1450],
   ["Crossbody Sling Bag", "Fashion & Sports", 850],
   ["Gym Duffel Bag", "Fashion & Sports", 1550],
@@ -337,7 +346,6 @@ const CATALOG_300_TITLES = [
   ["Shower Slide Sandals (Size 43)", "Fashion & Sports", 450],
   ["Compact Windproof Folding Umbrella", "Fashion & Sports", 650],
   ["Baseball Cap (Cotton)", "Fashion & Sports", 450],
-  ["Knitted Winter Beanie", "Fashion & Sports", 350],
   ["Size 5 Match Football", "Fashion & Sports", 1650],
   ["Size 7 Indoor/Outdoor Basketball", "Fashion & Sports", 1850],
   ["Volleyball (Official Size)", "Fashion & Sports", 1550],
@@ -355,16 +363,12 @@ const CATALOG_300_TITLES = [
   ["Shin Guards & Football Socks", "Fashion & Sports", 600],
   ["Swimming Goggles & Cap", "Fashion & Sports", 750],
   ["Chess Board Set (Foldable Magnetic)", "Fashion & Sports", 950],
-  ["Scrabble Board Game", "Fashion & Sports", 1150],
   ["Uno Card Game Deck", "Fashion & Sports", 350],
   ["Acoustic Guitar (38-Inch Beginner)", "Fashion & Sports", 6800],
-  ["Guitar Capo, Picks & Spare Strings", "Fashion & Sports", 650],
   ["Ukulele (21-Inch Soprano)", "Fashion & Sports", 3400],
   ["Bicycle Helmet (Adjustable)", "Fashion & Sports", 1750],
   ["LED Bike Front & Rear Light Set", "Fashion & Sports", 650],
   ["Heavy-Duty Bike U-Lock", "Fashion & Sports", 1150],
-  ["Mini Portable Bike Tire Pump", "Fashion & Sports", 850],
-  ["Acoustic-Electric Kalimba Thumb Piano", "Fashion & Sports", 1850],
   ["Travel Neck Pillow", "Fashion & Sports", 650],
   ["Rechargeable Hair Clipper / Trimmer", "Fashion & Sports", 1650]
 ];
@@ -375,7 +379,6 @@ let visibleLimit = 24;
 let activeCategory = "All";
 let selectedOrderItem = null;
 
-// Storage Helpers
 function getStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -388,7 +391,6 @@ function setStorage(key, val) {
   localStorage.setItem(key, JSON.stringify(val));
 }
 
-// Theme & Dark/Light Mode Setup
 function initThemeAndMode() {
   const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "amber";
   const savedMode = localStorage.getItem(STORAGE_KEYS.MODE) || "light";
@@ -427,7 +429,6 @@ function updateHeaderBadges() {
   if (oEl) oEl.textContent = orders.length;
 }
 
-// Load items via fetch() from items.json + merge full 300-item catalog & user-posted items
 async function loadMarketplaceData() {
   let jsonFeatured = [];
   try {
@@ -438,7 +439,7 @@ async function loadMarketplaceData() {
   }
 
   const conditions = ["Brand New", "Like New", "Used - Good"];
-  const generated300 = CATALOG_300_TITLES.map(([title, category, price], idx) => {
+  const generated = CATALOG_300_TITLES.map(([title, category, price], idx) => {
     const sellerObj = SELLERS[idx % SELLERS.length];
     const location = LOCATIONS[idx % LOCATIONS.length];
     const jsonMatch = jsonFeatured.find((j) => j.id === idx + 1);
@@ -456,10 +457,35 @@ async function loadMarketplaceData() {
   });
 
   const userPosted = getStorage(STORAGE_KEYS.USER_ITEMS, []);
-  ALL_ITEMS = [...userPosted, ...generated300];
+  ALL_ITEMS = [...userPosted, ...generated];
 }
 
-// Toggle Wishlist
+function renderTopShowcase() {
+  const wrap = document.getElementById("featuredShowcaseGrid");
+  if (!wrap) return;
+
+  const showcaseIndices = [0, 2, 20, 22, 48, 82];
+  wrap.innerHTML = "";
+
+  showcaseIndices.forEach((idx) => {
+    const item = ALL_ITEMS[idx];
+    if (!item) return;
+    const card = document.createElement("div");
+    card.className = "showcase-card";
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.title}" />
+      <div class="showcase-info">
+        <span class="product-cat">${item.category}</span>
+        <h4 title="${item.title}">${item.title}</h4>
+        <div class="showcase-price">KES ${item.price.toLocaleString()}</div>
+        <button class="btn btn-primary" style="padding:6px 10px; font-size:0.78rem; margin-top:4px;">Order Now</button>
+      </div>
+    `;
+    card.querySelector("button").addEventListener("click", () => openOrderModal(item));
+    wrap.appendChild(card);
+  });
+}
+
 function toggleWishlist(itemId) {
   let wish = getStorage(STORAGE_KEYS.WISHLIST, []);
   if (wish.includes(itemId)) {
@@ -471,7 +497,6 @@ function toggleWishlist(itemId) {
   updateHeaderBadges();
 }
 
-// Render Product Card
 function createProductCard(item, isWishlistPage = false) {
   const wish = getStorage(STORAGE_KEYS.WISHLIST, []);
   const isSaved = wish.includes(item.id);
@@ -504,22 +529,15 @@ function createProductCard(item, isWishlistPage = false) {
   card.querySelectorAll("[data-wish], [data-wish-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
       toggleWishlist(item.id);
-      if (isWishlistPage) {
-        renderWishlistPage();
-      } else {
-        renderMarketplaceGrid();
-      }
+      if (isWishlistPage) renderWishlistPage();
+      else renderMarketplaceGrid();
     });
   });
 
-  card.querySelector("[data-order]").addEventListener("click", () => {
-    openOrderModal(item);
-  });
-
+  card.querySelector("[data-order]").addEventListener("click", () => openOrderModal(item));
   return card;
 }
 
-// Marketplace Filtering & Rendering
 function applyMarketplaceFilters() {
   const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
   const loc = document.getElementById("locationFilter")?.value || "All";
@@ -538,11 +556,8 @@ function applyMarketplaceFilters() {
     return matchCat && matchLoc && matchPrice && matchQuery;
   });
 
-  if (sort === "low-high") {
-    filteredItems.sort((a, b) => a.price - b.price);
-  } else if (sort === "high-low") {
-    filteredItems.sort((a, b) => b.price - a.price);
-  }
+  if (sort === "low-high") filteredItems.sort((a, b) => a.price - b.price);
+  else if (sort === "high-low") filteredItems.sort((a, b) => b.price - a.price);
 
   visibleLimit = 24;
   renderMarketplaceGrid();
@@ -565,16 +580,16 @@ function renderMarketplaceGrid() {
   }
 }
 
-// Order Modal Logic
 function openOrderModal(item) {
   const modal = document.getElementById("orderModal");
   if (!modal) {
-    // Fallback if clicked on wishlist page: save target and redirect to orders
-    localStorage.setItem("campusmart_pending_item", JSON.stringify(item));
     window.location.href = "index.html";
     return;
   }
   selectedOrderItem = item;
+  document.getElementById("modalHeading").textContent = "Student Checkout & Order";
+  document.getElementById("orderFormView").classList.remove("hidden");
+  document.getElementById("orderSuccessView").classList.add("hidden");
   document.getElementById("modalItemSummary").textContent =
     `${item.title} — KES ${item.price.toLocaleString()} (Pickup: ${item.location})`;
   modal.classList.remove("hidden");
@@ -583,34 +598,41 @@ function openOrderModal(item) {
 function setupOrderModal() {
   const modal = document.getElementById("orderModal");
   const closeBtn = document.getElementById("closeModalBtn");
+  const continueBtn = document.getElementById("continueShoppingBtn");
   const form = document.getElementById("quickOrderForm");
   if (!modal || !form) return;
 
   closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+  continueBtn?.addEventListener("click", () => modal.classList.add("hidden"));
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("orderBuyerName").value.trim();
+    const regNo = document.getElementById("orderRegNo").value.trim();
     const phone = document.getElementById("orderPhone").value.trim();
     const location = document.getElementById("orderLocation").value;
+    const payment = document.getElementById("orderPayment").value;
     const qty = Number(document.getElementById("orderQty").value);
 
     let valid = true;
-    document.getElementById("errOrderName").textContent = "";
-    document.getElementById("errOrderPhone").textContent = "";
-    document.getElementById("errOrderLocation").textContent = "";
-    document.getElementById("errOrderQty").textContent = "";
+    ["errOrderName", "errOrderRegNo", "errOrderPhone", "errOrderLocation", "errOrderQty"].forEach(
+      (id) => (document.getElementById(id).textContent = "")
+    );
 
     if (name.length < 3) {
-      document.getElementById("errOrderName").textContent = "Enter your full name (at least 3 characters).";
+      document.getElementById("errOrderName").textContent = "Enter your full student name.";
+      valid = false;
+    }
+    if (regNo.length < 5) {
+      document.getElementById("errOrderRegNo").textContent = "Enter valid Student Reg / ID Number.";
       valid = false;
     }
     if (!/^(07|01)\d{8}$/.test(phone)) {
-      document.getElementById("errOrderPhone").textContent = "Enter a valid 10-digit Kenyan phone number (07... or 01...).";
+      document.getElementById("errOrderPhone").textContent = "Enter a valid 10-digit phone number (07... or 01...).";
       valid = false;
     }
     if (!location) {
-      document.getElementById("errOrderLocation").textContent = "Please select a campus pickup/delivery location.";
+      document.getElementById("errOrderLocation").textContent = "Select a campus delivery/pickup location.";
       valid = false;
     }
     if (!qty || qty < 1) {
@@ -620,29 +642,43 @@ function setupOrderModal() {
     if (!valid || !selectedOrderItem) return;
 
     const trackingId = "MKT-" + Math.floor(100000 + Math.random() * 900000);
-    const orders = getStorage(STORAGE_KEYS.ORDERS, []);
-    orders.unshift({
+    const total = selectedOrderItem.price * qty;
+    const newOrder = {
       trackingId,
       itemTitle: selectedOrderItem.title,
       unitPrice: selectedOrderItem.price,
       qty,
-      total: selectedOrderItem.price * qty,
+      total,
       buyerName: name,
+      regNo,
       phone,
       location,
+      payment,
       seller: selectedOrderItem.seller,
       stageIndex: 0,
       createdAt: new Date().toLocaleString()
-    });
+    };
+
+    const orders = getStorage(STORAGE_KEYS.ORDERS, []);
+    orders.unshift(newOrder);
     setStorage(STORAGE_KEYS.ORDERS, orders);
     updateHeaderBadges();
     form.reset();
-    modal.classList.add("hidden");
-    alert(`Order Placed Successfully!\nTracking ID: ${trackingId}\nVisit "Orders & Track" to monitor delivery.`);
+
+    document.getElementById("modalHeading").textContent = "Confirmation Receipt";
+    document.getElementById("orderFormView").classList.add("hidden");
+    document.getElementById("orderSuccessView").classList.remove("hidden");
+    document.getElementById("orderReceiptDetails").innerHTML = `
+      <strong>Tracking ID:</strong> ${trackingId}<br/>
+      <strong>Student:</strong> ${name} (${regNo})<br/>
+      <strong>Phone:</strong> ${phone}<br/>
+      <strong>Item:</strong> ${selectedOrderItem.title} (x${qty})<br/>
+      <strong>Total:</strong> KES ${total.toLocaleString()} (${payment})<br/>
+      <strong>Pickup Point:</strong> ${location}
+    `;
   });
 }
 
-// Post Item Form Page
 function initPostItemPage() {
   const form = document.getElementById("postItemForm");
   if (!form) return;
@@ -746,7 +782,6 @@ function renderMyPostedList() {
   });
 }
 
-// Wishlist Page
 function renderWishlistPage() {
   const grid = document.getElementById("wishlistGrid");
   if (!grid) return;
@@ -761,7 +796,6 @@ function renderWishlistPage() {
   savedItems.forEach((item) => grid.appendChild(createProductCard(item, true)));
 }
 
-// Orders & Tracking Page
 function renderOrdersPage(filterTrackingId = "") {
   const container = document.getElementById("ordersContainer");
   if (!container) return;
@@ -789,7 +823,8 @@ function renderOrdersPage(filterTrackingId = "") {
         <div>
           <strong>Tracking ID: ${order.trackingId}</strong> • <span class="muted">${order.createdAt}</span>
           <h3>${order.itemTitle} (x${order.qty})</h3>
-          <p class="muted">Buyer: ${order.buyerName} (${order.phone}) | Pickup Location: <strong>${order.location}</strong></p>
+          <p class="muted">Student: ${order.buyerName} (${order.regNo || "Verified"}) | Phone: ${order.phone}</p>
+          <p class="muted">Pickup Point: <strong>${order.location}</strong> • Payment: ${order.payment || "M-Pesa on Delivery"}</p>
         </div>
         <div>
           <div class="product-price">Total: KES ${Number(order.total).toLocaleString()}</div>
@@ -824,14 +859,137 @@ function renderOrdersPage(filterTrackingId = "") {
   });
 }
 
-// App Entrypoint
+function renderAdminDashboard() {
+  const tbody = document.getElementById("adminOrdersBody");
+  if (!tbody) return;
+
+  const orders = getStorage(STORAGE_KEYS.ORDERS, []);
+  const userItems = getStorage(STORAGE_KEYS.USER_ITEMS, []);
+  const revenue = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const delivered = orders.filter((o) => o.stageIndex >= 3).length;
+
+  document.getElementById("kpiTotalItems").textContent = ALL_ITEMS.length;
+  document.getElementById("kpiTotalOrders").textContent = orders.length;
+  document.getElementById("kpiTotalRevenue").textContent = `KES ${revenue.toLocaleString()}`;
+  document.getElementById("kpiDeliveredOrders").textContent = delivered;
+
+  tbody.innerHTML = "";
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="muted">No orders recorded yet. Click "+ Load Sample Demo Orders" or place an order from the Marketplace.</td></tr>`;
+  } else {
+    orders.forEach((o) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${o.trackingId}</strong><br/><small class="muted">${o.createdAt}</small></td>
+        <td>${o.buyerName}<br/><small class="muted">${o.regNo || "N/A"} • ${o.phone}</small></td>
+        <td>${o.itemTitle} <strong>(x${o.qty})</strong></td>
+        <td>${o.location}<br/><small class="muted">${o.payment || "M-Pesa"}</small></td>
+        <td><strong>KES ${Number(o.total).toLocaleString()}</strong></td>
+        <td><span class="status-pill">${ORDER_STAGES[o.stageIndex]}</span></td>
+        <td>
+          <button class="btn btn-primary" style="padding:5px 8px; font-size:0.75rem;" data-admin-next="${o.trackingId}" ${o.stageIndex >= 3 ? "disabled" : ""}>Next Stage</button>
+          <button class="btn btn-secondary" style="padding:5px 8px; font-size:0.75rem;" data-admin-del="${o.trackingId}">Delete</button>
+        </td>
+      `;
+      tr.querySelector("[data-admin-next]").addEventListener("click", () => {
+        const all = getStorage(STORAGE_KEYS.ORDERS, []);
+        const target = all.find((x) => x.trackingId === o.trackingId);
+        if (target && target.stageIndex < 3) target.stageIndex += 1;
+        setStorage(STORAGE_KEYS.ORDERS, all);
+        renderAdminDashboard();
+      });
+      tr.querySelector("[data-admin-del]").addEventListener("click", () => {
+        const rem = getStorage(STORAGE_KEYS.ORDERS, []).filter((x) => x.trackingId !== o.trackingId);
+        setStorage(STORAGE_KEYS.ORDERS, rem);
+        updateHeaderBadges();
+        renderAdminDashboard();
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  const listingsWrap = document.getElementById("adminListingsWrap");
+  if (listingsWrap) {
+    if (!userItems.length) {
+      listingsWrap.innerHTML = `<p class="muted">No student-submitted listings awaiting moderation.</p>`;
+    } else {
+      listingsWrap.innerHTML = "";
+      userItems.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "mini-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.title}</strong> (${item.category}) — <strong>KES ${item.price.toLocaleString()}</strong><br/>
+            <span class="muted">Seller: ${item.seller} (${item.phone}) • Location: ${item.location}</span>
+          </div>
+          <button class="btn btn-secondary" type="button">Remove Listing</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          const updated = getStorage(STORAGE_KEYS.USER_ITEMS, []).filter((x) => x.id !== item.id);
+          setStorage(STORAGE_KEYS.USER_ITEMS, updated);
+          ALL_ITEMS = ALL_ITEMS.filter((x) => x.id !== item.id);
+          renderAdminDashboard();
+        });
+        listingsWrap.appendChild(row);
+      });
+    }
+  }
+}
+
+function setupAdminButtons() {
+  document.getElementById("seedDemoOrdersBtn")?.addEventListener("click", () => {
+    const existing = getStorage(STORAGE_KEYS.ORDERS, []);
+    const demoOrders = [
+      {
+        trackingId: "MKT-842190",
+        itemTitle: "HP EliteBook 840 G5 (Core i5, 8GB, 256GB SSD)",
+        unitPrice: 28500,
+        qty: 1,
+        total: 28500,
+        buyerName: "Brian Omondi",
+        regNo: "I132/G/12001/24",
+        phone: "0712345678",
+        location: "Hostel A & B",
+        payment: "M-Pesa on Delivery",
+        seller: "Brian Omondi",
+        stageIndex: 1,
+        createdAt: new Date().toLocaleString()
+      },
+      {
+        trackingId: "MKT-519304",
+        itemTitle: "Samsung Galaxy A15 (128GB, 6GB RAM)",
+        unitPrice: 19500,
+        qty: 1,
+        total: 19500,
+        buyerName: "Mercy Chebet",
+        regNo: "I132/G/12002/24",
+        phone: "0745678901",
+        location: "Main Gate",
+        payment: "Cash on Pickup",
+        seller: "Faith Akinyi",
+        stageIndex: 2,
+        createdAt: new Date().toLocaleString()
+      }
+    ];
+    setStorage(STORAGE_KEYS.ORDERS, [...demoOrders, ...existing]);
+    updateHeaderBadges();
+    renderAdminDashboard();
+  });
+
+  document.getElementById("clearAllOrdersBtn")?.addEventListener("click", () => {
+    setStorage(STORAGE_KEYS.ORDERS, []);
+    updateHeaderBadges();
+    renderAdminDashboard();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   initThemeAndMode();
   updateHeaderBadges();
   await loadMarketplaceData();
 
-  // Index Page Listeners
   if (document.getElementById("productGrid")) {
+    renderTopShowcase();
     applyMarketplaceFilters();
     setupOrderModal();
 
@@ -866,10 +1024,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Post Item Page
   initPostItemPage();
 
-  // Wishlist Page
   if (document.getElementById("wishlistGrid")) {
     renderWishlistPage();
     document.getElementById("clearWishlistBtn")?.addEventListener("click", () => {
@@ -879,7 +1035,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Orders Page
   if (document.getElementById("ordersContainer")) {
     renderOrdersPage();
     document.getElementById("trackSearchBtn")?.addEventListener("click", () => {
@@ -890,5 +1045,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("trackingSearchInput").value = "";
       renderOrdersPage();
     });
+  }
+
+  if (document.getElementById("adminOrdersBody")) {
+    setupAdminButtons();
+    renderAdminDashboard();
   }
 });
