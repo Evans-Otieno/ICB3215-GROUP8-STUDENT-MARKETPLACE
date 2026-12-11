@@ -37,7 +37,8 @@
         <a href="index.html">Marketplace</a>
         <a href="post-item.html" class="active">+ Sell Item</a>
         <a href="wishlist.html">Wishlist (<span id="wishlistCount">0</span>)</a>
-        <a href="orders.html">Orders &amp; Track (<span id="orderCount">0</span>)</a>
+        <a href="order.html">Orders (<span id="orderCount">0</span>)</a>
+        <a href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
@@ -46,12 +47,12 @@
     <div class="form-layout">
       <div class="card form-card">
         <h2>Post a New Item for Sale</h2>
-        <p class="muted">Fill out the details below. Your item will immediately appear in the live marketplace.</p>
+        <p class="muted">Validated in JavaScript before publishing to the live marketplace catalog.</p>
 
         <form id="postItemForm" novalidate>
           <div class="form-group">
             <label for="itemTitle">Item Name *</label>
-            <input type="text" id="itemTitle" placeholder="e.g. HP 65W Blue-Pin Laptop Charger" />
+            <input type="text" id="itemTitle" placeholder="e.g. HP EliteBook 65W Charger" />
             <small class="error-msg" id="errTitle"></small>
           </div>
 
@@ -60,6 +61,8 @@
               <label for="itemCategory">Category *</label>
               <select id="itemCategory">
                 <option value="">-- Choose Category --</option>
+                <option value="Laptops & Computers">Laptops &amp; Computers</option>
+                <option value="Mobile Phones">Mobile Phones</option>
                 <option value="Electronics & Accessories">Electronics &amp; Accessories</option>
                 <option value="Textbooks & Academic">Textbooks &amp; Academic</option>
                 <option value="Hostel Essentials">Hostel Essentials</option>
@@ -70,7 +73,7 @@
 
             <div class="form-group">
               <label for="itemPrice">Price (KES) *</label>
-              <input type="number" id="itemPrice" placeholder="e.g. 1500" min="50" />
+              <input type="number" id="itemPrice" placeholder="e.g. 1800" min="50" />
               <small class="error-msg" id="errPrice"></small>
             </div>
           </div>
@@ -109,14 +112,14 @@
 
             <div class="form-group">
               <label for="sellerPhone">Seller Phone *</label>
-              <input type="tel" id="sellerPhone" placeholder="e.g. 0722113344" />
+              <input type="tel" id="sellerPhone" placeholder="e.g. 0703268941" />
               <small class="error-msg" id="errPhone"></small>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="itemImage">Image URL (Optional — auto-generates product graphic if empty)</label>
-            <input type="url" id="itemImage" placeholder="https://example.com/photo.jpg" />
+            <label for="itemImage">Image URL (Optional)</label>
+            <input type="url" id="itemImage" placeholder="https://example.com/item.jpg" />
             <small class="error-msg" id="errImage"></small>
           </div>
 
@@ -127,7 +130,7 @@
 
       <div class="card side-guide">
         <h3>My Posted Listings</h3>
-        <p class="muted">Items you have added via this browser are saved in <code>localStorage</code>.</p>
+        <p class="muted">Stored persistently in <code>localStorage</code>.</p>
         <div id="myPostedList" class="mini-list"></div>
       </div>
     </div>
@@ -139,6 +142,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
