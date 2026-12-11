@@ -483,7 +483,6 @@ body {
   text-align: center;
   margin: 26px 0;
 }
-
 .page-section {
   margin-top: 22px;
   margin-bottom: 36px;
@@ -537,7 +536,6 @@ body {
 .hidden {
   display: none !important;
 }
-
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -745,9 +743,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
+  .hero-grid,
   .form-layout {
     grid-template-columns: 1fr;
   }
