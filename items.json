@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Type-C Fast Charging Cable (1m)",
+    "category": "Electronics & Accessories",
+    "price": 350,
+    "condition": "Brand New",
+    "location": "Main Gate",
+    "seller": "Brian Omondi",
+    "contact": "0712345678"
+  },
+  {
+    "id": 9,
+    "title": "10,000mAh Slim Power Bank",
+    "category": "Electronics & Accessories",
+    "price": 1800,
+    "condition": "Like New",
+    "location": "Hostel A & B",
+    "seller": "Faith Akinyi",
+    "contact": "0723456789"
+  },
+  {
+    "id": 43,
+    "title": "TWS Wireless Earbuds",
+    "category": "Electronics & Accessories",
+    "price": 1400,
+    "condition": "Brand New",
+    "location": "Library Square",
+    "seller": "Kevin Otieno",
+    "contact": "0734567890"
+  }
+]
