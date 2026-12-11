@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amber" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist | CampusMart Group 8</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container strip-inner">
+      <span><strong>ICB 3215 — GROUP 8</strong> | Project: <strong>CampusMart Student Marketplace</strong></span>
+      <div class="theme-controls">
+        <label for="themeSelect">Theme:</label>
+        <select id="themeSelect">
+          <option value="amber">1. Campus Amber</option>
+          <option value="emerald">2. Cyber Emerald</option>
+          <option value="indigo">3. Royal Indigo</option>
+          <option value="crimson">4. Crimson Pulse</option>
+          <option value="cyan">5. Oceanic Cyan</option>
+        </select>
+        <button id="modeToggle" class="btn-chip" type="button">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">G8</span>
+        <div>
+          <h1>CampusMart</h1>
+          <small>Buy &amp; Sell Across Campus</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Marketplace</a>
+        <a href="post-item.html">+ Sell Item</a>
+        <a href="wishlist.html" class="active">Wishlist (<span id="wishlistCount">0</span>)</a>
+        <a href="orders.html">Orders &amp; Track (<span id="orderCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="section-head">
+      <div>
+        <h2>Saved Wishlist Items</h2>
+        <p class="muted">Items saved in <code>localStorage</code> remain available even after refreshing the page.</p>
+      </div>
+      <button id="clearWishlistBtn" class="btn btn-secondary" type="button">Clear Wishlist</button>
+    </div>
+
+    <div id="wishlistGrid" class="product-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CampusMart</strong> — ICB 3215 | <strong>Group 8: Student Marketplace</strong></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
